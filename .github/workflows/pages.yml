@@ -28,6 +28,9 @@ jobs:
       - name: Check deployment boundaries
         run: |
           test -s dist/index.html
+          test -s dist/scenery/index.html
+          test -s dist/404.html
+          grep -q 'rel="canonical" href="https://wei-hong.me/"' dist/index.html
           test -s dist/parts/valley-prep.js
           test -s dist/assets/preview.jpg
           test ! -e dist/CNAME

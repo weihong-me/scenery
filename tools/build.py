@@ -65,7 +65,8 @@ html=html.replace('./js/main.js','./app.js'+suffix).replace('./css/style.css','.
 
 for src,dst in [('tools/sw.js','sw.js'),('vendor/three/LICENSE','three-license.txt'),
                 ('vendor/meshopt/LICENSE.md','meshopt-license.md'),('LICENSE','code-license.txt'),
-                ('NOTICE.md','NOTICE.md')]+[(n,n) for n in manifest]:
+                ('NOTICE.md','NOTICE.md'),('tools/legacy-entry.html','scenery/index.html'),
+                ('tools/not-found.html','404.html')]+[(n,n) for n in manifest]:
     (out/dst).parent.mkdir(parents=True,exist_ok=True)
     shutil.copyfile(src,out/dst)
     files.append(dst)

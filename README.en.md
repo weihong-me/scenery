@@ -2,18 +2,18 @@
 
 [![Build & Pages](https://github.com/weihong-me/scenery/actions/workflows/pages.yml/badge.svg)](https://github.com/weihong-me/scenery/actions/workflows/pages.yml)
 
-[Open the simulator](https://wei-hong.me/scenery/) · [中文](README.md) · [Contributing](CONTRIBUTING.md)
+[Open the simulator](https://wei-hong.me/) · [中文](README.md) · [Contributing](CONTRIBUTING.md)
 
-[![A winter drone show over the elevated railway](docs/city.jpg)](https://wei-hong.me/scenery/?fireworks=city&festival=xmas)
+[![A winter drone show over the elevated railway](docs/city.jpg)](https://wei-hong.me/?fireworks=city&festival=xmas)
 
 Park by a lake in the rain, meet a ginger cat, or wait for the train under the city lights. Three.js renders each scene in real time. Night shows bring together moving drone formations, layered fireworks, reflections and a spatial Web Audio mix.
 
 ## Pick a moment
 
-- [Lunar New Year](https://wei-hong.me/scenery/?fireworks=lake&festival=lunar) follows a golden thread from a carp to a lantern and a dragon.
-- [Qixi Festival](https://wei-hong.me/scenery/?fireworks=lake&festival=qixi) brings two stars together above a bridge of silver sparks.
-- [Christmas](https://wei-hong.me/scenery/?fireworks=city&festival=xmas) follows a star up a tree and across the skyline.
-- [Rain by the lake](https://wei-hong.me/scenery/?cat=lake&moment=rain) and [a passing train](https://wei-hong.me/scenery/?listen=rail) offer quieter scenes.
+- [Lunar New Year](https://wei-hong.me/?fireworks=lake&festival=lunar) follows a golden thread from a carp to a lantern and a dragon.
+- [Qixi Festival](https://wei-hong.me/?fireworks=lake&festival=qixi) brings two stars together above a bridge of silver sparks.
+- [Christmas](https://wei-hong.me/?fireworks=city&festival=xmas) follows a star up a tree and across the skyline.
+- [Rain by the lake](https://wei-hong.me/?cat=lake&moment=rain) and [a passing train](https://wei-hong.me/?listen=rail) offer quieter scenes.
 
 The interface is in Chinese. Select **声音** to enable audio, **车库** to choose a vehicle and **静赏** to hide the interface. Drag to orbit in the studio. Swipe horizontally outdoors to switch shots. The public edition includes the SU7, SU7 Max, SU7 Ultra, YU7 and YU7 GT.
 

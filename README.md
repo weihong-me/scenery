@@ -4,9 +4,9 @@
 
 **选一辆车，听一场雨，等一只橘猫走近。**
 
-[进入风景浏览器](https://wei-hong.me/scenery/)　·　[看春节焰火](https://wei-hong.me/scenery/?fireworks=lake&festival=lunar)　·　[English](README.en.md)　·　[参与开发](CONTRIBUTING.md)
+[进入风景浏览器](https://wei-hong.me/)　·　[看春节焰火](https://wei-hong.me/?fireworks=lake&festival=lunar)　·　[English](README.en.md)　·　[参与开发](CONTRIBUTING.md)
 
-[![柳岸古镇，锦鲤越过灯火，金色焰火映上 YU7](assets/preview.jpg)](https://wei-hong.me/scenery/?fireworks=lake&festival=lunar)
+[![柳岸古镇，锦鲤越过灯火，金色焰火映上 YU7](assets/preview.jpg)](https://wei-hong.me/?fireworks=lake&festival=lunar)
 
 实时三维车景　·　Three.js / WebGL 2　·　浏览器直接运行
 
@@ -17,7 +17,7 @@
 你可以把车停在湖边看天色变暗，听雨点落在车顶和石板上，或者去云轨新城等一班晚车。夜空里的灯阵、烟花和车漆上的倒影随镜头实时绘制。打开「声音」能听到不同场景的配乐、环境声与烟花回响。点「静赏」让界面隐去。
 
 <table>
-<tr><td width="33%"><a href="https://wei-hong.me/scenery/"><img src="docs/studio.jpg" alt="星尘展厅的 YU7"></a></td><td width="33%"><a href="https://wei-hong.me/scenery/?cat=lake&amp;moment=rain"><img src="docs/rain.jpg" alt="柳岸古镇的雨天"></a></td><td width="33%"><a href="https://wei-hong.me/scenery/?fireworks=city&amp;festival=xmas"><img src="docs/city.jpg" alt="云轨新城冬夜的星光"></a></td></tr>
+<tr><td width="33%"><a href="https://wei-hong.me/"><img src="docs/studio.jpg" alt="星尘展厅的 YU7"></a></td><td width="33%"><a href="https://wei-hong.me/?cat=lake&amp;moment=rain"><img src="docs/rain.jpg" alt="柳岸古镇的雨天"></a></td><td width="33%"><a href="https://wei-hong.me/?fireworks=city&amp;festival=xmas"><img src="docs/city.jpg" alt="云轨新城冬夜的星光"></a></td></tr>
 <tr><td align="center">星尘展厅 · 环视车身</td><td align="center">柳岸古镇 · 檐下听雨</td><td align="center">云轨新城 · 冬夜归星</td></tr>
 </table>
 
@@ -25,12 +25,12 @@
 
 | 直达体验 | 值得留意 |
 | --- | --- |
-| [锦鲤衔灯 · 春节](https://wei-hong.me/scenery/?fireworks=lake&festival=lunar) | 金线从鱼身飞出，低空焰火铺开，灯阵让出天空中央 |
-| [星河相逢 · 七夕](https://wei-hong.me/scenery/?fireworks=lake&festival=qixi) | 冷暖双翼遥相呼应，银雨落在鹊桥上 |
-| [一颗回家的星 · 圣诞](https://wei-hong.me/scenery/?fireworks=city&festival=xmas) | 一颗星盘旋而上，点亮城市上空的树梢 |
-| [找大橘 · 雨天](https://wei-hong.me/scenery/?cat=lake&moment=rain) | 在湖边找到橘猫，观察它如何回应天气与触碰 |
-| [云轨新城 · 听列车](https://wei-hong.me/scenery/?listen=rail) | 打开声音，听列车从身旁经过 |
-| [冬日湖岸 · 积雪](https://wei-hong.me/scenery/?snow=lake) | 换到侧面镜头，观察车窗、树枝和车身上的雪 |
+| [锦鲤衔灯 · 春节](https://wei-hong.me/?fireworks=lake&festival=lunar) | 金线从鱼身飞出，低空焰火铺开，灯阵让出天空中央 |
+| [星河相逢 · 七夕](https://wei-hong.me/?fireworks=lake&festival=qixi) | 冷暖双翼遥相呼应，银雨落在鹊桥上 |
+| [一颗回家的星 · 圣诞](https://wei-hong.me/?fireworks=city&festival=xmas) | 一颗星盘旋而上，点亮城市上空的树梢 |
+| [找大橘 · 雨天](https://wei-hong.me/?cat=lake&moment=rain) | 在湖边找到橘猫，观察它如何回应天气与触碰 |
+| [云轨新城 · 听列车](https://wei-hong.me/?listen=rail) | 打开声音，听列车从身旁经过 |
+| [冬日湖岸 · 积雪](https://wei-hong.me/?snow=lake) | 换到侧面镜头，观察车窗、树枝和车身上的雪 |
 
 ## 如何体验
 
