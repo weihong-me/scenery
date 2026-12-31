@@ -10,6 +10,8 @@
 
 实时三维车景　·　Three.js / WebGL 2　·　浏览器直接运行
 
+[![Build & Pages](https://github.com/weihong-me/scenery/actions/workflows/pages.yml/badge.svg)](https://github.com/weihong-me/scenery/actions/workflows/pages.yml)
+
 </div>
 
 你可以把车停在湖边看天色变暗，听雨点落在车顶和石板上，或者去云轨新城等一班晚车。夜空里的灯阵、烟花和车漆上的倒影随镜头实时绘制。打开「声音」能听到不同场景的配乐、环境声与烟花回响。点「静赏」让界面隐去。

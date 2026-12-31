@@ -87,7 +87,9 @@ export function receiveGrove(pair,container,u,dispose){
 // scan, since the second world shares that decoded trunk and leaf set.
 export function assemble(url,city,source,receive){
   source.catch(()=>{}); // A worker constructor may fail before its handler is attached.
-  if(typeof Worker==='undefined')return Promise.resolve();
+  // A module worker cannot resolve the page's import map in the unbundled demo.
+  // Use the local builder there. The production bundle includes the worker's dependencies.
+  if(typeof __YU7_STATIC__==='undefined'||typeof Worker==='undefined')return Promise.resolve();
   return new Promise(resolve=>{
     let worker,finished=false;
     function end(){

@@ -69,6 +69,15 @@ for src,dst in [('tools/sw.js','sw.js'),('vendor/three/LICENSE','three-license.t
     (out/dst).parent.mkdir(parents=True,exist_ok=True)
     shutil.copyfile(src,out/dst)
     files.append(dst)
+notice=out/'NOTICE.md'
+content=notice.read_text(encoding='utf-8')
+for source,published in [('LICENSE','code-license.txt'),('vendor/three/LICENSE','three-license.txt'),
+                         ('vendor/meshopt/LICENSE.md','meshopt-license.md')]:
+    content=content.replace(']('+source+')',']('+published+')')
+notice.write_text(content,encoding='utf-8')
+for ref in re.findall(r'\]\(([^)]+)\)',content):
+    if not ref.startswith('https://') and not (out/ref).is_file():
+        raise SystemExit('Broken license notice: '+ref)
 generated={Path(f).as_posix() for f in files}
 actual={p.relative_to(out).as_posix() for p in out.rglob('*') if p.is_file()}
 if generated!=actual:

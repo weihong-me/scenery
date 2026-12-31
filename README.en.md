@@ -1,5 +1,7 @@
 # One Car, One View · 一车一景
 
+[![Build & Pages](https://github.com/weihong-me/scenery/actions/workflows/pages.yml/badge.svg)](https://github.com/weihong-me/scenery/actions/workflows/pages.yml)
+
 [Open the simulator](https://wei-hong.me/scenery/) · [中文](README.md) · [Contributing](CONTRIBUTING.md)
 
 [![A winter drone show over the elevated railway](docs/city.jpg)](https://wei-hong.me/scenery/?fireworks=city&festival=xmas)
