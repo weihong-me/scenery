@@ -1,0 +1,19 @@
+{
+  "name": "one-car-one-view",
+  "version": "154.0.0",
+  "private": true,
+  "description": "An interactive Three.js car and landscape simulator with seasonal weather, a resident cat and night shows.",
+  "type": "module",
+  "scripts": {
+    "test": "node tools/check-shows.mjs && python -B tools/check-assets.py",
+    "build": "python -B tools/build.py",
+    "start": "python -m http.server 8080 --bind 127.0.0.1"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  },
+  "license": "MIT"
+}

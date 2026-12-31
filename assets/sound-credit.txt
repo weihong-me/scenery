@@ -1,0 +1,105 @@
+V154 | 一车一景 · 焰火交响
+Six original instrumental scores and two effects reels made with Sound.
+Stereo editions in sky154, measured onset maps for all 18 scores and time-aligned
+sound cues. Original files stay in the local library.
+
+V153 | 一车一景 · 节庆夜空
+Twelve original instrumental scores and three effects recordings made with Sound.
+Local stereo excerpts in sky153 use on-device playback, dynamic timing and perspective.
+The recording masters are identified by content digest in tools/masters-153.json.
+No reference songs or third-party show recordings are included in this package.
+
+V151 | Real-time sound
+The seven instrumental cues and new foley recordings were made with Sound.
+The public listen151 banks contain only edited audio samples. The app schedules
+overlapping sections of the music and ambience, and positions short samples
+at the corresponding physical events. No generation service is used at runtime.
+The rain, shore and wet-road banks use the Rain, Waves and Urban Street on
+a Rainy Afternoon recordings credited below. Life also contains excerpts from
+Réveil des oiseaux and Creaky wooden casket. Wildlife voices retain the source
+licenses and edits listed below. The synthetic room responses and procedural
+weather controls remain part of the application.
+
+Source recordings and legacy authoring credits
+Fireworks.ogg — Stephan, public domain, via Wikimedia Commons.
+https://commons.wikimedia.org/wiki/File:Fireworks.ogg
+Eight excerpts, filtered and edited for the shoreline soundscape.
+
+instruments.dat - edited mono MP3 sampler bank, CC0 1.0 source recordings.
+Versilian Community Sample Library, Sam Gossner and contributors
+https://github.com/sgossner/VCSL
+Dan Tranh, grand piano, hand drum.
+Versilian Studios Chamber Orchestra 2 Community Edition, Sam Gossner and contributors
+https://github.com/sgossner/VSCO-2-CE
+Flute, harp, cello and violin sections.
+https://creativecommons.org/publicdomain/zero/1.0/
+The studio score and sixteen outdoor arrangements are written in js/score.js. No film or game tracks included.
+
+Field recordings (edited, filtered, mixed, crossfaded and MP3 encoded)
+Lake Ontario, Dsw4, public domain https://commons.wikimedia.org/wiki/File:Waves.ogg
+Swale, Ksd5, CC0 https://commons.wikimedia.org/wiki/File:Swale.ogg
+Réveil des oiseaux, Joseph Sardin, CC0 https://commons.wikimedia.org/wiki/File:R%C3%A9veil_des_oiseaux.ogg
+Rain, ezwa, public domain https://commons.wikimedia.org/wiki/File:Rain_(1).ogg
+Full moon, NASA's Scientific Visualization Studio, Ernie Wright (USRA), resized to WebP
+https://svs.gsfc.nasa.gov/5415/
+https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a005000/a005048/phase_full-1571_print.jpg
+
+Creaky wooden casket, stephan, public domain. Filtered wood movement used as boat foley.
+https://commons.wikimedia.org/wiki/File:Creaky_wooden_casket.ogg
+Gutter, aldor, public domain. Filtered excerpts for rain at the eaves.
+https://commons.wikimedia.org/wiki/File:Gutter.ogg
+
+108 field banks. Filtered excerpts mastered in tools/master-sound.py.
+Sunday in the city, cori, public domain
+https://commons.wikimedia.org/wiki/File:Sunday_in_the_city_street_noise1.ogg
+Urban Street on a Rainy Afternoon, Extemporalist, CC0
+https://commons.wikimedia.org/wiki/File:Urban_Street_on_a_Rainy_Afternoon.flac
+Train passing by in the Wirikuta Desert, Felix Blume, CC0
+https://commons.wikimedia.org/wiki/File:Train_passing_by_in_the_Wirikuta_Desert_(Mexico,_SLP).wav
+
+121 / estate-121.dat. Eight independent six-second excerpts of Waves,
+Réveil des oiseaux, Gutter, Urban Street on a Rainy Afternoon, Sunday in
+the city and Train passing by from the credited recordings above.
+Re-edited, levelled and filtered by tools/make-acoustics.py.
+
+
+127 / lake-field-127.dat and metro-field-127.dat. Eight 20 s stereo excerpts,
+edited from the credited Waves, Réveil des oiseaux, Gutter, Urban Street on
+a Rainy Afternoon, and Train passing by recordings. See tools/field-127.py.
+ 
+Marmalade, local wildlife interaction
+Meow.ogg · Dan Crosby (Dcrosby), Silas · https://commons.wikimedia.org/wiki/File:Meow.ogg
+Cat Purring.ogg · Sgerbic, Ariadne · https://commons.wikimedia.org/wiki/File:Cat_Purring.ogg
+CC BY-SA 3.0 · https://creativecommons.org/licenses/by-sa/3.0/
+field/silas.dat and field/ariadne.dat are mono MP3 transcodes with a 28 Hz high-pass and a 10 ms fade-in. Runtime playback varies gain, panning, pitch and loop boundaries. Audio adaptations of these clips remain under CC BY-SA 3.0.
+
+assets/field/ginger143.dat is an adaptation of CatMeows v1.0.2
+Luca Andrea Ludovico, Giorgio Presti, Simona Cannas, Monica Battini and Silvana Mattiello, University of Milan, 2020
+https://zenodo.org/records/4008297  DOI 10.5281/zenodo.4008297
+CC BY-NC 4.0 https://creativecommons.org/licenses/by-nc/4.0/
+24 excerpts of one cat CAN01. Trimmed, filtered, levelled, faded, combined
+and encoded to MP3. Noncommercial use only for this bank. No endorsement.
+B_CAN01_EU_FN_GIA01_207.wav
+B_CAN01_EU_FN_GIA01_204.wav
+B_CAN01_EU_FN_GIA01_206.wav
+B_CAN01_EU_FN_GIA01_208.wav
+B_CAN01_EU_FN_GIA01_104.wav
+B_CAN01_EU_FN_GIA01_101.wav
+B_CAN01_EU_FN_GIA01_205.wav
+B_CAN01_EU_FN_GIA01_210.wav
+B_CAN01_EU_FN_GIA01_308.wav
+B_CAN01_EU_FN_GIA01_209.wav
+B_CAN01_EU_FN_GIA01_307.wav
+B_CAN01_EU_FN_GIA01_103.wav
+B_CAN01_EU_FN_GIA01_309.wav
+B_CAN01_EU_FN_GIA01_302.wav
+B_CAN01_EU_FN_GIA01_203.wav
+B_CAN01_EU_FN_GIA01_305.wav
+B_CAN01_EU_FN_GIA01_202.wav
+B_CAN01_EU_FN_GIA01_311.wav
+B_CAN01_EU_FN_GIA01_301.wav
+B_CAN01_EU_FN_GIA01_306.wav
+B_CAN01_EU_FN_GIA01_201.wav
+F_CAN01_EU_FN_GIA01_202.wav
+B_CAN01_EU_FN_GIA01_304.wav
+F_CAN01_EU_FN_GIA01_201.wav

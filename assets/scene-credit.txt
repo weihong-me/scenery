@@ -1,0 +1,84 @@
+V154 | 一车一景 · 焰火交响
+Sky154.blend builds on the V153 library with 15 new spline designs and 270
+editable release points. Hand-authored motion, fireworks and lighting run live.
+
+V153 | 一车一景 · 节庆夜空
+Original Blender flight formations and procedural choreography.
+The runtime point atlas is exported from production/seasons/Sky153.blend.
+
+Remote terrain profiles / 柳岸古镇山形数据
+
+Mapzen Terrain Tiles, Skadi N25E110. Elevation profiles sampled along three
+distance bands, scaled and procedurally displaced for this fictional scene.
+SRTM data courtesy of the U.S. Geological Survey (NASA/NGA).
+https://s3.amazonaws.com/elevation-tiles-prod/skadi/N25/N25E110.hgt.gz
+https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+
+The canopy atlas, slate surface normals and architectural light transfer
+were generated for this project using Blender.
+
+Outdoor lighting and stone surveys / 三维山谷与环境光
+The new catchment uses a continuous 4096 x 160 resampling of N25E110,
+sculpted foothills, and occlusion and directional visibility baked in Blender.
+CC0 source surveys from Poly Haven, https://polyhaven.com/license
+https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky
+https://polyhaven.com/a/kloppenheim_06_puresky
+https://polyhaven.com/a/monastery_stone_floor
+https://polyhaven.com/a/cliff_side
+Sky radiance tables are derived from the 4K HDR files. Monastery Stone Floor
+2K and Cliff Side 1K sources are used by the foreground and outcrop shaders.
+
+Revision 99 / 第二版高程与第三版建筑光照
+Same N25E110 source, slope and crest conditioning, worker-built adaptive
+seam stitching and highland scrub. The two v3 lighting bakes include
+short-range occlusion and visibility towards the glazing from inside rooms.
+
+Revision 100 / 节庆实模、建筑间接光与扫描表面
+Bark Willow 02 and Cliff Side, Poly Haven, CC0
+https://polyhaven.com/a/bark_willow_02
+https://polyhaven.com/a/cliff_side
+Original 1K diffuse and OpenGL normal maps, plus Cliff Side roughness.
+Festival geometry generated with tools/festival-models.py in Blender.
+The v4 transfers and Cycles diffuse returns use the same building layout.
+
+
+Revision 102 / 湖岸植被与建筑
+Source materials under CC0, Poly Haven, https://polyhaven.com/license
+https://polyhaven.com/a/shrub_02
+https://polyhaven.com/a/shrub_04
+https://polyhaven.com/a/tree_small_02
+https://polyhaven.com/a/worn_cracked_plaster
+Shrub 02 and 04 geometry, diffuse, normal and opacity maps. Tree Small
+02 trunk and branch mesh reduction in Blender with clustered crown LOD
+and original leaf maps. See tools/pack-field.py. Plaster diffuse and
+OpenGL normal maps are projected onto the village masonry.
+The v5 visibility and v2 Cycles returns were baked for the new district.
+
+Revision 103 / 远岸树形与临窗构件
+Poly Haven, CC0, https://polyhaven.com/license
+https://polyhaven.com/a/island_tree_01
+https://polyhaven.com/a/island_tree_02
+https://polyhaven.com/a/jacaranda_tree
+The two island specimens share the original identical leaf diffuse and alpha
+maps. Their trunks, forks and crown profiles are independent. Rebuild trees-v1
+with tools/pack-field.py and the --trees flag. Geometry was reduced in Blender.
+Bank transfer v6 and Cycles v3 use the geometry of the new shutters, balcony
+rails, exterior shades, service ledges and planters.
+
+Karst shell geometry, UVs, albedo, occlusion and roughness adapted from Poly Haven (CC0).
+https://polyhaven.com/a/mountainside
+https://polyhaven.com/a/rock_face_02
+
+Revision 112 / 环境采样与测光
+Poly Haven, CC0. https://polyhaven.com/license
+https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky
+https://polyhaven.com/a/venice_sunset
+https://polyhaven.com/a/shanghai_bund
+4K HDR panoramas integrated into three directional irradiance fields by
+tools/diffuse112.py. Venice and Shanghai also light the two Cycles sets.
+Willow geometry, cliff side, mountainside, plaster, paving and foreground
+botany reuse the measured and reduced materials credited above.
+
+127 / stones-127.dat incorporates the CC0 Rock Face 02 survey by Poly Haven,
+https://polyhaven.com/a/rock_face_02 . New promenade geometry, cut-stone arch,
+branches, tea storage and station details built in production/seasons/detail127.py.

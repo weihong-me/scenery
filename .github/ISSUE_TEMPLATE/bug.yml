@@ -1,0 +1,21 @@
+name: 体验问题 / Bug report
+description: 画面、声音、触控或兼容性问题 / Rendering, audio, input or compatibility
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: 重现步骤 / Steps
+      description: Include the scene, car, camera, weather, season and audio settings. Remove any personal information.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 预期与实际结果 / Expected and actual results
+    validations:
+      required: true
+  - type: textarea
+    id: platform
+    attributes:
+      label: 设备和浏览器 / Device and browser
+      description: OS, browser version, GPU, viewport and eco mode, if known.

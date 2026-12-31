@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="zh-CN" data-scene="orrery">
+<head>
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#050712" />
+  <meta
+    name="description"
+    content="选一辆喜欢的车，听一场雨，等大橘走近。在星尘展厅、柳岸古镇与云轨新城之间，欣赏爱车，感受四季，点亮祝福。"
+  />
+  <title>一车一景｜爱车、大橘与四季</title>
+  <link rel="canonical" href="https://wei-hong.me/scenery/" />
+  <meta property="og:url" content="https://wei-hong.me/scenery/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://wei-hong.me/scenery/assets/preview.jpg" />
+  <meta property="og:image:alt" content="一车一景 · 柳岸古镇的金色锦鲤和焰火" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="application-name" content="一车一景" />
+  <meta property="og:site_name" content="一车一景" />
+  <meta property="og:title" content="一车一景｜爱车、大橘与四季" />
+  <meta property="og:description" content="车停下，四季从身边经过。选一辆喜欢的车，听一场雨，等大橘走近。" />
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23060914'/%3E%3Ccircle cx='32' cy='33' r='18' fill='none' stroke='%23e6bd7d' stroke-width='1.6'/%3E%3Cpath d='M32 10c2.2 12 8.4 19.4 22 22-13.6 2.6-19.8 10-22 22-2.2-12-8.4-19.4-22-22 13.6-2.6 19.8-10 22-22Z' fill='%23f5e8d4'/%3E%3C/svg%3E"
+  />
+  <link rel="preload" as="image" href="./assets/showroom.webp" fetchpriority="high" />
+  <script>
+    // Start the large transfer in parallel with script download and WebGL setup.
+    window.yu7Download=fetch('./assets/models/yu7-start-v1.dat').catch(()=>null);
+  </script>
+  <link rel="stylesheet"  href="./css/style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/build/three.module.js",
+        "three/addons/": "./vendor/three/addons/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main id="app">
+    <canvas id="stage" aria-label="一车一景，拖动环视，双指缩放"></canvas>
+    <div class="scene-vignette" aria-hidden="true"></div>
+    <div class="scene-fx-layer" id="sceneFxLayer" aria-hidden="true"></div>
+
+    <header class="topbar hud-layer">
+      <nav aria-label="场景"><div class="glass" id="sceneOptions" role="tablist">
+          <button class="scene-card is-active" role="tab" data-scene-id="orrery">星尘展厅</button>
+          <button class="scene-card" role="tab" data-scene-id="xianxia">柳岸古镇</button>
+          <button class="scene-card" role="tab" data-scene-id="cyberpunk">云轨新城</button>
+        </div>
+        </nav>
+      <div class="glass tools">
+        <button id="climateToggle" data-tray="environment" aria-controls="environment" aria-expanded="false" hidden>
+          <svg class="weather-icon" viewBox="0 0 24 24" aria-hidden="true"><path/></svg>
+          <span></span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <button id="settingsButton" class="action-button" data-tray="systemPanel" aria-label="设置" aria-controls="systemPanel" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.3"/><path d="M9.5 3 10 1.9h4l.7 2.3 2 .9 2.1-1 2.9 3-1 2.1.8 2 1 .4v2.3l-2.1.8-.9 2 1 2.1-2.9 2.6-2-1-2 .8-.5 1.1h-3L9 20l-2-.8-2 1-2.6-3 1-2-.8-2-1-.4v-2.4l2-.8.9-2-1-2.1 3-2.6 2 1Z" transform="translate(1.2 1.2) scale(.9)"/></svg>
+        </button>
+      </div>
+    </header>
+    <canvas id="precipitation" aria-hidden="true"></canvas>
+    <aside id="environment" class="hud-layer panel tray" hidden aria-label="时光与天气">
+      <header>时光与天气<button id="autoClimate">恢复自动</button><button data-close aria-label="收起时光与天气">×</button></header>
+      <div id="quickClimate"></div>
+      <div id="extraClimate"></div>
+    </aside>
+    <aside id="systemPanel" class="hud-layer panel tray" hidden aria-label="设置">
+      <header>设置<button data-close aria-label="收起设置">×</button></header>
+      <div id="preferences"></div>
+      <div class="system-actions"><button type="button" class="action-button fullscreen-button" id="fullscreenButton" aria-pressed="false" title="进入全屏">
+            <svg class="icon-expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5H4.5V9M15 4.5h4.5V9M9 19.5H4.5V15M15 19.5h4.5V15" /></svg>
+            <svg class="icon-compress" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5V9H4.5M15 4.5V9h4.5M9 19.5V15H4.5M15 19.5V15h4.5" /></svg>
+            <span id="fullscreenButtonLabel">全屏</span>
+          </button>
+
+          </div>
+      <button type="button" class="setting-link" id="aboutButton" aria-haspopup="dialog">关于一车一景<span>V154　›</span></button>
+      <button id="resetSettings">恢复默认设置</button>
+    </aside>
+    <section class="bottom-stack hud-layer" aria-label="展示控制">
+      <div class="glass tray" hidden id="vehicle">
+        <header><span><b id="vehicleName">YU7</b><i id="paintDot"></i><span id="paintName">钛金属色</span></span><button data-close aria-label="收起车库">×</button></header>
+        <div id="garageTabs" role="group" aria-label="车库分类">
+          <button data-page="models" aria-pressed="true" aria-controls="models">车型</button>
+          <button data-page="bodywork" aria-pressed="false" aria-controls="bodywork">外观</button>
+          <button data-page="interior" aria-pressed="false" aria-controls="interior">内饰</button>
+          <button data-page="shots" aria-pressed="false" aria-controls="shots">镜头</button>
+        </div>
+        <section id="models" aria-label="选择车型">
+        <div id="series" role="group" aria-label="车系"></div>
+        <div id="variants" role="group" aria-label="车型"></div>
+        <div id="garageStatus" role="status" hidden></div>
+        <a id="modelCredit" href="./assets/fleet/CREDITS.txt" target="_blank" rel="noopener">车型说明与来源 ↗</a>
+        </section>
+        <section id="bodywork" hidden aria-label="外观">
+        <h3>车漆</h3>
+        <div class="car-row" id="paintSwatches" role="group" aria-label="切换小米 YU7 官方 8 款车漆配色">
+            <button type="button" class="swatch is-active" data-paint="titanium" style="--swatch:#a5a4a7" title="钛金属色 · Titanium"></button>
+            <button type="button" class="swatch" data-paint="emerald" style="--swatch:#238e3e" title="宝石绿 · Emerald"></button>
+            <button type="button" class="swatch" data-paint="indigoGreen" style="--swatch:#044740" title="靛石绿 · Indigo Green"></button>
+            <button type="button" class="swatch" data-paint="cherryRed" style="--swatch:#a30113" title="车厘子红 · Cherry Red"></button>
+            <button type="button" class="swatch" data-paint="volcano" style="--swatch:#505256" title="火山灰 · Volcano Grey"></button>
+            <button type="button" class="swatch" data-paint="champagnePink" style="--swatch:#ecc8cb" title="流金粉 · Champagne Pink"></button>
+            <button type="button" class="swatch" data-paint="sunsetViolet" style="--swatch:#967a96" title="霞光紫 · Sunset Violet"></button>
+            <button type="button" class="swatch" data-paint="pearlWhite" style="--swatch:#e4e6eb" title="珍珠白 · Pearl White"></button>
+          </div>
+        <div id="kit" hidden role="group" aria-label="饰板和套装"></div>
+        <h3>轮毂与轮胎</h3>
+        <div id="wheelOptions" role="group" aria-label="轮毂与长续航胎">
+          <button data-wheel="diamond">19″ 钻石</button>
+          <button data-wheel="plum">20″ 梅花</button>
+          <button data-wheel="rice">20″ 米型 · 同色</button>
+          <button data-wheel="blade">21″ 幻刃</button>
+        </div>
+        <div id="tyreSpec" role="status"></div>
+        </section>
+        <section id="interior" hidden aria-label="内饰">
+        <h3>内饰颜色</h3>
+        <div id="trimOptions" role="group" aria-label="内饰颜色">
+          <button type="button" data-trim="blue" aria-pressed="true" style="--trim:#435978">暮影蓝</button>
+          <button type="button" data-trim="jade" aria-pressed="false" aria-label="松石灰（绿灰双色）" style="--trim:linear-gradient(120deg,#576f68 50%,#c3c1b9 51%)">松石灰</button>
+          <button type="button" data-trim="iris" aria-pressed="false" aria-label="鸢尾紫（紫灰双色）" style="--trim:linear-gradient(120deg,#847192 50%,#cec7cb 51%)">鸢尾紫</button>
+          <button type="button" data-trim="coral" aria-pressed="false" style="--trim:#cc6545">珊瑚橙</button>
+        </div>
+        </section>
+        <section id="shots" hidden aria-label="镜头">
+      <div class="car-row" id="cameraPills" role="group" aria-label="快捷观景视角">
+          <button type="button" class="view-pill is-active" data-cam="hero">前侧</button>
+          <button type="button" class="view-pill" data-cam="side">正侧</button>
+          <button type="button" class="view-pill" data-cam="rear">后侧</button>
+          <button type="button" class="view-pill" data-cam="front">正前</button>
+          <button type="button" class="view-pill" data-cam="wheel">轮毂</button>
+        </div>
+      
+        <div class="car-row">
+          <button id="solidButton" aria-pressed="true">实车</button>
+          <button id="particleButton" aria-pressed="false">粒子</button>
+          <button id="autoButton" aria-pressed="false"><span id="autoButtonLabel">自动环视</span></button>
+        </div>
+      </section>
+      </div>
+      <div class="glass dock">
+        <button class="action-button" id="vehicleButton" data-tray="vehicle" aria-controls="vehicle" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 10 2-5h12l2 5M4 10h16l2 3v5H2v-5zM4 18v2m16-2v2M5 14h2m10 0h2"/></svg>车库</button>
+        <button type="button" class="action-button" id="catCall"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 3 4q3 0 6 3a13 13 0 0 1 6 0q3-3 6-3l-1 7q1 2 0 5-2 5-8 5t-8-5q-1-3 0-5M7.5 13v1M16.5 13v1m-6 2 1.5 1 1.5-1M1 15l4 1m14 0 4-1"/></svg><span>找大橘</span></button>
+        <button class="action-button" id="wishButton" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h10m7 5v8H3V6l8.5 7L16 10M19 2q0 4-4 4 4 0 4 4 0-4 4-4-4 0-4-4Z"/></svg>写祝福</button>
+        <button type="button" class="action-button audio-button" id="audioButton" aria-pressed="false" aria-label="开启声音" title="开启声音">
+            <svg class="icon-audio icon-sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.6v4.8h3.5l4.5 3.9V5.7L7.5 9.6H4Z" /><path d="M15.4 9.1a4.3 4.3 0 0 1 0 5.8M18.1 6.6a8 8 0 0 1 0 10.8" /></svg>
+            <svg class="icon-audio icon-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.6v4.8h3.5l4.5 3.9V5.7L7.5 9.6H4Z" /><path d="m15.8 9.8 5 4.8M20.8 9.8l-5 4.8" /></svg>
+            <span id="audioButtonLabel">声音</span>
+          </button>
+
+          <button type="button" class="action-button" id="hudButton" title="静赏 · 隐藏界面，轻点下方空白处返回">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 12s3.1-5.4 8.4-5.4S20.4 12 20.4 12s-3.1 5.4-8.4 5.4S3.6 12 3.6 12Zm8.4 2.3a2.3 2.3 0 1 0 0-4.6 2.3 2.3 0 0 0 0 4.6Z" /></svg>
+            <span>静赏</span>
+          </button>
+</div>
+    </section>
+    <div id="passage" hidden role="status" aria-live="polite" aria-atomic="true">
+      <div class="passage-focus">
+        <svg viewBox="0 0 360 116" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
+          <defs>
+            <linearGradient id="horizonLine">
+              <stop stop-color="currentColor" stop-opacity="0"/><stop offset=".38" stop-color="currentColor"/><stop offset=".62" stop-color="currentColor"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <g class="motif lake">
+            <circle cx="221" cy="41" r="20" fill="currentColor" opacity=".23"/>
+            <path d="M35 84Q68 80 92 63T133 47Q154 53 164 60M156 60Q180 48 196 52T231 67Q242 62 256 66T324 84" opacity=".5"/>
+            <path d="M84 85Q114 76 142 79Q181 41 218 79L278 85M143 85Q181 50 217 85 M129 84H230 M167 59V42H194V59 M158 42Q172 42 181 31Q189 42 203 42M175 55V45M186 55V45M181 31V26M163 91H212M177 96H197"/>
+          </g>
+          <g class="motif city">
+            <path d="M89 84V65H111V55L128 49V84M137 83V39L151 33V81M159 83L168 28L187 21L193 84M203 84V51L218 39V83M228 83V60H247V85M250 84V72H270V84"/>
+            <path d="M177 82L181 34L174 36M75 75Q151 89 286 52M212 63V53M125 59H116M125 64H116M234 66H241M100 89H238" opacity=".55"/>
+          </g>
+          <g class="motif star"><circle cx="180" cy="53" r="30"/><ellipse cx="180" cy="53" rx="69" ry="12" transform="rotate(-19 180 53)"/><circle cx="236" cy="26" r="3" fill="currentColor"/><path d="M123 25H135M129 19V31M227 69H236M231.5 64V74"/></g>
+          <g class="motif car">
+            <path d="M88 76L78 73L82 60Q89 53 126 49L151 35Q158 30 187 30Q209 30 248 45L274 49L282 64L277 76H263M231 76H121 M96 52L110 56L86 57 M143 49L164 35H196L224 46Z M180 35V48M142 68L213 65M263 52L276 55"/>
+            <circle cx="105" cy="70" r="15"/><circle cx="247" cy="70" r="15"/><circle cx="105" cy="70" r="7"/><circle cx="247" cy="70" r="7"/>
+          </g>
+          <path stroke="url(#horizonLine)" d="M0 85H360"/>
+        </svg>
+        <i aria-hidden="true"></i>
+        <strong id="passageTitle"></strong>
+        <small id="passageCaption"></small>
+      </div>
+    </div>
+    <div id="catBar" hidden>
+      <button type="button" id="catExit"><svg viewBox="0 0 24 24"><path d="M14 5l-7 7 7 7"/></svg>返回</button>
+      <button type="button" id="catName" aria-label="给大橘取名">大橘</button>
+      <button type="button" id="catAudio" aria-label="环境声音" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="unmuted" d="M16 9q3 3 0 6m3-9q5 6 0 12"/><path class="muted" d="M16 10l5 5m-5 0l5-5"/></svg></button>
+    </div>
+    <output id="catHint" hidden></output>
+    <dialog id="catEditor">
+      <form method="dialog"><label for="catInput">给它取个名字</label>
+        <input id="catInput" autocomplete="off" maxlength="16" placeholder="大橘">
+        <small>最多 8 个字，保存在这台设备上</small>
+        <div><button value="cancel" type="submit">取消</button><button value="save" type="submit">保存</button></div>
+      </form>
+    </dialog>
+    <output id="notice" role="status"></output>
+    <output id="cleanHint" hidden>轻点下方空白处返回</output>
+    <div class="loading-screen" id="loadingScreen">
+      <img src="./assets/showroom.webp" width="1280" height="720" alt="" />
+      <div class="welcome"><h1>一车一景</h1><p>车停下，四季从身边经过。</p></div>
+      <div class="loader-track-container" role="status">
+      <div class="loader-track"><span id="loaderBar"></span></div>
+      <p class="loader-caption" id="loaderCaption">正在准备车辆…</p>
+      </div>
+    </div>
+
+    <div class="fatal-error" id="fatalError" hidden>
+      <p class="eyebrow">一车一景</p>
+      <h2>暂时无法显示车景</h2>
+      <p id="fatalMessage">请使用支持 WebGL 2 的浏览器，并开启硬件加速。</p>
+      <button type="button" id="retryPage">重新载入</button>
+    </div>
+  </main>
+
+  <dialog class="sheet" id="about" aria-labelledby="aboutTitle">
+    <header><h2 id="aboutTitle">关于一车一景</h2><button data-dismiss aria-label="关闭关于">×</button></header>
+    <p class="motto">车停下，四季从身边经过。</p>
+    <p>挑一辆喜欢的车，听一场雨，等大橘走近。想给谁留句话，就点「写祝福」，看它在风景里亮起来。</p>
+    <dl>
+      <dt>看车</dt><dd>展厅拖动环视，户外左右滑动换镜头。双指缩放。</dd>
+      <dt>看联演</dt><dd>在户外选择晴朗或多云的夜晚，在时光面板预览节日。点声音，再点静赏。清明保留静景。</dd>
+      <dt>找猫</dt><dd>轻点打招呼，长按看近景。按住空地邀它过来。</dd>
+      <dt>静赏</dt><dd>收起界面，轻点下方空白处返回。</dd>
+    </dl>
+    <p>请在停车时体验。天气按季节模拟。车辆、显示偏好和大橘的名字保存在当前浏览器。</p>
+    <p>车友独立制作，与汽车厂商无官方关联。车型和配置为视觉模拟，请以原厂资料为准。</p>
+    <footer><a href="./assets/fleet/CREDITS.txt" target="_blank" rel="noopener">车辆模型 ↗</a><a href="./assets/scene-credit.txt" target="_blank" rel="noopener">场景素材 ↗</a><a href="./assets/sound-credit.txt" target="_blank" rel="noopener">声音与配乐 ↗</a></footer>
+    <small>体验版本　V154</small>
+  </dialog>
+  <dialog class="sheet" id="confirmReset" aria-labelledby="resetTitle">
+    <h2 id="resetTitle">恢复默认设置？</h2>
+    <p>将回到星尘展厅，恢复默认车辆、选配、声音和显示设置。大橘的名字和陪伴记录会保留。</p>
+    <div class="reset-actions"><button data-dismiss autofocus>取消</button><button id="applyReset">确认恢复</button></div>
+  </dialog>
+  <dialog id="greeting" aria-labelledby="wishTitle">
+    <form id="wishForm">
+      <header><strong id="wishTitle">写祝福</strong><button type="button" aria-label="关闭" id="closeWish">×</button></header>
+      <p id="wishMedium"></p>
+      <label>祝福<input name="titleLine" required maxlength="12" placeholder="写下想说的话，最多 12 字" autocomplete="off"></label>
+      <label>寄语 · 选填<input name="secondLine" maxlength="24" placeholder="再添一句寄语，最多 24 字" autocomplete="off"></label>
+      <output id="wishPreview" hidden></output>
+      <div id="phrases"></div>
+      <details id="extraPhrases"><summary>更多祝福</summary><div id="otherPhrases"></div></details>
+      <button id="startWish" type="submit">点亮祝福</button>
+    </form>
+  </dialog>
+  <div id="wishStage" hidden>
+    <div class="glass" hidden>
+      <button id="skipWish">直接看祝福</button><button id="repeatWish">再看一次</button><button id="exitWish">回到车景</button>
+    </div>
+  </div>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

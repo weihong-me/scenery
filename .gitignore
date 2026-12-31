@@ -1,0 +1,12 @@
+/dist/
+/node_modules/
+__pycache__/
+*.py[cod]
+*.blend*
+*.wav
+*.mp3
+*.zip
+*.log
+.env*
+.DS_Store
+Thumbs.db
